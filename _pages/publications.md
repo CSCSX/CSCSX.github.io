@@ -9,7 +9,7 @@ redirect_from:
 
 ---
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">in submission</div><img src='../images/lift3d.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">in submission</div><img src='/images/lift3d.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 **Lift3D Foundation Policy: Lifting 2D Large-Scale Pretrained Models for Robust 3D Robotic Manipulation**
@@ -21,7 +21,7 @@ _Yueru Jia*, Jiaming Liu*, **Sixiang Chen***, Chenyang Gu, Zhilue Wang, Longzan 
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">in submission</div><img src='../images/sc_vla.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">in submission</div><img src='/images/sc_vla.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 **Self-Corrected Multimodal Large Language Model for End-to-End Robot Manipulation**
