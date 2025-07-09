@@ -10,7 +10,7 @@ redirect_from:
 <span class='anchor' id='-about'></span>
 # About Me
 
-I'm an undergraduate graduate from the 2021 class of [the Department of Computer Science and Technology](https://cs.nju.edu.cn/mainm.htm) at [Nanjing University](https://www.nju.edu.cn/). Currently, I am a first-year PhD student at [the School of Computer Science](https://cs.pku.edu.cn/), [Peking University](https://www.pku.edu.cn/), supervised by professor [Shanghang Zhang](https://www.shanghangzhang.com/). I am also interning at [Beijing Academy of Artificial Intelligence](https://www.baai.ac.cn/). My research focuses on **embodied intelligence** and **mobile manipulation**.
+I'm an undergraduate graduate from the 2021 class of [the Department of Computer Science and Technology](https://cs.nju.edu.cn/mainm.htm) at [Nanjing University](https://www.nju.edu.cn/). Currently, I am a first-year PhD student at the [Human-Machine-Intelligence Lab](https://pku-hmi-lab.github.io/HMI-Web/) in [the School of Computer Science](https://cs.pku.edu.cn/), [Peking University](https://www.pku.edu.cn/), supervised by professor [Shanghang Zhang](https://www.shanghangzhang.com/). I am also interning at [Beijing Academy of Artificial Intelligence](https://www.baai.ac.cn/). My research focuses on **embodied intelligence** and **mobile manipulation**.
 
 **<u>I focus on leveraging the best tools for efficiency and craft code with elegance.</u>**
 
@@ -39,25 +39,75 @@ I'm an undergraduate graduate from the 2021 class of [the Department of Computer
 <span class='anchor' id='-pub'></span>
 # Publications
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2025</div><img src='/images/lift3d.png' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
+<div class='paper-box'>
+  <div class='paper-box-image'>
+    <div>
+      <div class="badge">in submission</div>
+      <img src='/images/ac_dit.png' alt="sym" width="100%">
+    </div>
+  </div>
+  <div class='paper-box-text' markdown="1">
 
-**Lift3D Foundation Policy: Lifting 2D Large-Scale Pretrained Models for Robust 3D Robotic Manipulation**
+  **AC-DiT: Adaptive Coordination Diffusion Transformer for Mobile Manipulation**
 
-_Yueru Jia*, Jiaming Liu*, **Sixiang Chen***, Chenyang Gu, Zhilue Wang, Longzan Luo, Lily Lee, Pengwei Wang, Zhongyuan Wang, Renrui Zhang, Shanghang Zhang_
+  _**Sixiang Chen***, Jiaming Liu*, Siyuan Qian*, Han Jiang, Lily Li, Renrui Zhang, Zhuoyang Liu, Chenyang Gu, Chengkai Hou, Pengwei Wang, Zhongyuan Wang, Shanghang Zhang_
 
-[**Project Page**](https://lift3d-web.github.io/) | [**Arxiv**](https://arxiv.org/abs/2411.18623) | [**Codes**](https://github.com/PKU-HMI-Lab/LIFT3D?tab=readme-ov-file)
+  [**Project Page**](https://ac-dit.github.io/) \| [**Arxiv**](https://arxiv.org/abs/2507.01961) \| [**Codes**](https://github.com/PKU-HMI-Lab/AC-DiT)
+  
+  </div>
 </div>
+
+<div class='paper-box'>
+  <div class='paper-box-image'>
+    <div>
+      <div class="badge">in submission</div>
+      <img src='/images/hybrid_vla.png' alt="sym" width="100%">
+    </div>
+  </div>
+  <div class='paper-box-text' markdown="1">
+
+  **HybridVLA: Collaborative Diffusion and Autoregression in a Unified Vision-Language-Action Model**
+
+  _Jiaming Liu*, Hao Chen*, Pengju An, Zhuoyang Liu, Renrui Zhang, Chenyang Gu, Xiaoqi Li, Ziyu Guo, **Sixiang Chen**, Mengzhen Liu, Chengkai Hou, Mengdi Zhao, KC alex Zhou, Pheng-Ann Heng, Shanghang Zhang_
+
+  [**Project Page**](https://hybrid-vla.github.io/) \| [**Arxiv**](https://arxiv.org/abs/2503.10631) \| [**Codes**](https://github.com/PKU-HMI-Lab/Hybrid-VLA)
+  
+  </div>
 </div>
 
-<!-- 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">in submission</div><img src='/images/sc_vla.png' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
+<div class='paper-box'>
+  <div class='paper-box-image'>
+    <div>
+      <div class="badge">CVPR 2025</div>
+      <img src='/images/lift3d.png' alt="sym" width="100%">
+    </div>
+  </div>
+  <div class='paper-box-text' markdown="1">
 
-**Self-Corrected Multimodal Large Language Model for End-to-End Robot Manipulation**
+  **Lift3D Foundation Policy: Lifting 2D Large-Scale Pretrained Models for Robust 3D Robotic Manipulation**
 
-_Jiaming Liu, Chenxuan Li, Guanqun Wang, Lily Lee, Kaichen Zhou, **Sixiang Chen**, Chuyan Xiong, Jiaxin Ge, Renrui Zhang, Shanghang Zhang_
+  _Yueru Jia*, Jiaming Liu*, **Sixiang Chen***, Chenyang Gu, Zhilue Wang, Longzan Luo, Lily Lee, Pengwei Wang, Zhongyuan Wang, Renrui Zhang, Shanghang Zhang_
 
-[**Project Page**](https://sites.google.com/view/sc-mllm-web) | [**Arxiv**](https://arxiv.org/abs/2405.17418)
+  [**Project Page**](https://lift3d-web.github.io/) \| [**Arxiv**](https://arxiv.org/abs/2411.18623) \| [**Codes**](https://github.com/PKU-HMI-Lab/LIFT3D)
+
+  </div>
 </div>
-</div> -->
+
+
+<div class='paper-box'>
+  <div class='paper-box-image'>
+    <div>
+      <div class="badge">in submission</div>
+      <img src='/images/sc_vla.png' alt="sym" width="100%">
+    </div>
+  </div>
+  <div class='paper-box-text' markdown="1">
+
+  **Self-Corrected Multimodal Large Language Model for End-to-End Robot Manipulation**
+
+  _Jiaming Liu*, Chenxuan Li*, Guanqun Wang*, Lily Lee, Kaichen Zhou, **Sixiang Chen**, Chuyan Xiong, Jiaxin Ge, Renrui Zhang, Shanghang Zhang_
+
+  [**Project Page**](https://sites.google.com/view/sc-mllm-web) \| [**Arxiv**](https://arxiv.org/abs/2405.17418) \| [**Codes**](https://github.com/2644521362/SC-MLLM)
+
+  </div>
+</div>

@@ -6,43 +6,5 @@
 
 main:
   - title: "About Me"
-    url: "/about/
+    url: "/about/"
 
-  # - title: "Education"
-  #   url: "/about/#-edu"
-
-  # - title: "Internship"
-  #   url: "/about/#-intern"
-  
-  # - title: "Publications"
-  #   url: "/about/#-pub"
-
-  # - title: "Publications"
-  #   url: /publications/
-
-  # - title: "Education"
-  #   url: /education/
-
-  # - title: "Internship"
-  #   url: /internship/
-
-  # - title: "Publications"
-  #   url: /publications/
-
-  # - title: "Talks"
-  #   url: /talks/    
-
-  # - title: "Teaching"
-  #   url: /teaching/    
-    
-  # - title: "Portfolio"
-  #   url: /portfolio/
-        
-  # - title: "Blog Posts"
-  #   url: /year-archive/
-    
-  # - title: "CV"
-  #   url: /cv/
-    
-  # - title: "Guide"
-  #   url: /markdown/
