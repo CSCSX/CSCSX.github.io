@@ -42,7 +42,25 @@ I'm an undergraduate graduate from the 2021 class of [the Department of Computer
 <div class='paper-box'>
   <div class='paper-box-image'>
     <div>
-      <div class="badge">in submission</div>
+      <div class="badge">CVPR 2026</div>
+      <img src='/images/robo_dopamine.png' alt="sym" width="100%">
+    </div>
+  </div>
+  <div class='paper-box-text' markdown="1">
+
+  **Robo-Dopamine: General Process Reward Modeling for High-Precision Robotic Manipulation**
+
+  _Huajie Tan*, **Sixiang Chen***, Yijie Xu*, Zixiao Wang, Yuheng Ji, Cheng Chi, Yaoxu Lyu, Zhongxia Zhao, Xiansheng Chen, Peterson Co, Shaoxuan Xie, Guocai Yao, Pengwei Wang, Zhongyuan Wang, Shanghang Zhang_
+
+  [**Project Page**](https://robo-dopamine.github.io/) \| [**Arxiv**](https://arxiv.org/abs/2512.23703) \| [**Codes**](https://github.com/FlagOpen/Robo-Dopamine)
+  
+  </div>
+</div>
+
+<div class='paper-box'>
+  <div class='paper-box-image'>
+    <div>
+      <div class="badge">NeurIPS 2025</div>
       <img src='/images/ac_dit.png' alt="sym" width="100%">
     </div>
   </div>
@@ -60,7 +78,7 @@ I'm an undergraduate graduate from the 2021 class of [the Department of Computer
 <div class='paper-box'>
   <div class='paper-box-image'>
     <div>
-      <div class="badge">in submission</div>
+      <div class="badge">ICLR 2026</div>
       <img src='/images/hybrid_vla.png' alt="sym" width="100%">
     </div>
   </div>
