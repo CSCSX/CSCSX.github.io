@@ -1,41 +1,62 @@
 [
   {
     "type": "publication",
-    "badge": "Publication",
+    "badge": "CVPR 2026",
     "icon": "FaFileAlt",
     "iconColor": "blue.400",
-    "title": "Paper on cuddle optimization accepted at CozyCon 2025",
-    "description": "Cookie's paper \"Optimal Lap Positioning for Warmth-Seeking Pomeranians\" has been accepted at CozyCon 2025.",
-    "date": "Dec 2025",
-    "sortDate": "2025-12-01",
+    "title": "Robo-Dopamine accepted to CVPR 2026 (Poster)",
+    "description": "Robo-Dopamine accepted to CVPR 2026 (Poster).",
+    "date": "Feb 2026",
+    "sortDate": "2026-02-22",
     "links": [
-      { "text": "Paper", "url": "#", "icon": "FaFilePdf" }
+      { "text": "Project Page", "url": "https://robo-dopamine.github.io/", "icon": "FaGlobe" },
+      { "text": "arXiv", "url": "https://arxiv.org/abs/2512.23703", "icon": "SiArxiv" },
+      { "text": "Code", "url": "https://github.com/FlagOpen/Robo-Dopamine", "icon": "FaGithub" }
     ]
   },
   {
-    "type": "talk",
-    "badge": "Talk",
-    "icon": "FaMicrophone",
-    "iconColor": "purple.400",
-    "title": "Invited bark at International Cross-Species Play Workshop",
-    "description": "Presented findings on cooperative play dynamics between Pomeranians and Ragdoll cats, featuring case study with brother Lucas.",
-    "date": "Mar 2025",
-    "sortDate": "2025-03-10",
+    "type": "publication",
+    "badge": "ICLR 2026",
+    "icon": "FaFileAlt",
+    "iconColor": "blue.400",
+    "title": "HybridVLA accepted to ICLR 2026 (Poster)",
+    "description": "HybridVLA accepted to ICLR 2026 (Poster).",
+    "date": "Apr 2026",
+    "sortDate": "2026-04-23",
     "links": [
-      { "text": "Slides", "url": "#", "icon": "FaDesktop" }
+      { "text": "Project Page", "url": "https://hybrid-vla.github.io/", "icon": "FaGlobe" },
+      { "text": "arXiv", "url": "https://arxiv.org/abs/2503.10631", "icon": "SiArxiv" },
+      { "text": "Code", "url": "https://github.com/PKU-HMI-Lab/Hybrid-VLA", "icon": "FaGithub" }
     ]
   },
   {
-    "type": "release",
-    "badge": "Release",
-    "icon": "FaRocket",
-    "iconColor": "green.400",
-    "title": "PawShake.js v1.0 released",
-    "description": "Released PawShake.js, an open-source library for modeling treat-acquisition strategies through handshake protocols.",
-    "date": "Jul 2024",
-    "sortDate": "2024-07-01",
+    "type": "publication",
+    "badge": "NeurIPS 2025",
+    "icon": "FaFileAlt",
+    "iconColor": "blue.400",
+    "title": "AC-DiT accepted to NeurIPS 2025 (Poster)",
+    "description": "AC-DiT accepted to NeurIPS 2025 (Poster).",
+    "date": "Jul 2025",
+    "sortDate": "2025-07-01",
     "links": [
-      { "text": "GitHub", "url": "#", "icon": "FaGithub" }
+      { "text": "Project Page", "url": "https://ac-dit.github.io/", "icon": "FaGlobe" },
+      { "text": "arXiv", "url": "https://arxiv.org/abs/2507.01961", "icon": "SiArxiv" },
+      { "text": "Code", "url": "https://github.com/PKU-HMI-Lab/AC-DiT", "icon": "FaGithub" }
+    ]
+  },
+  {
+    "type": "publication",
+    "badge": "CVPR 2025",
+    "icon": "FaFileAlt",
+    "iconColor": "blue.400",
+    "title": "Lift3D Foundation Policy accepted to CVPR 2025 (Poster)",
+    "description": "Lift3D Foundation Policy accepted to CVPR 2025 (Poster).",
+    "date": "Nov 2024",
+    "sortDate": "2024-11-01",
+    "links": [
+      { "text": "Project Page", "url": "https://lift3d-web.github.io/", "icon": "FaGlobe" },
+      { "text": "arXiv", "url": "https://arxiv.org/abs/2411.18623", "icon": "SiArxiv" },
+      { "text": "Code", "url": "https://github.com/PKU-HMI-Lab/LIFT3D", "icon": "FaGithub" }
     ]
   }
 ]

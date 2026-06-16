@@ -1,6 +1,7 @@
 import { Box, VStack, Flex, Heading, Badge, Container, useColorModeValue } from '@chakra-ui/react'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import { institutionLogos } from '../data'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 import { useSlot } from '@/templates/context'
@@ -12,6 +13,7 @@ const universityLogos = institutionLogos
 
 function About() {
   const { t } = useTranslation()
+  const location = useLocation()
   const { research, experience, news, siteConfig } = useLocalizedData()
   const lineColor = useColorModeValue('gray.200', 'gray.700')
 
@@ -26,6 +28,14 @@ function About() {
       return b.sortDate.localeCompare(a.sortDate)
     })
   }, [news])
+
+  useEffect(() => {
+    if (!location.hash) return
+    const id = decodeURIComponent(location.hash.slice(1))
+    window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }, [location.hash])
 
   const HeroSection = useSlot('hero')
   const NewsDisplay = useSlot('newsDisplay')

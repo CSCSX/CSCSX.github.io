@@ -1,18 +1,11 @@
 {
   "currentResearch": [
     {
-      "lab": "The Cozy Corner",
-      "emoji": "🛋️",
-      "advisor": "Dr. Warm Lap",
-      "focus": "warmth-seeking behavior and human-proximity optimization",
-      "link": "#"
-    },
-    {
-      "lab": "Lucas & Cookie Play Lab",
-      "emoji": "🐱",
-      "advisor": "Prof. Lucas",
-      "focus": "cross-species play dynamics and cooperative napping",
-      "link": "#"
+      "lab": "Human-Machine-Intelligence Lab",
+      "emoji": "🤖",
+      "advisor": "Prof. Shanghang Zhang",
+      "focus": "embodied intelligence, Vision-Language-Action models, and reinforcement learning",
+      "link": "https://pku-hmi-lab.github.io/HMI-Web/"
     }
   ]
 }

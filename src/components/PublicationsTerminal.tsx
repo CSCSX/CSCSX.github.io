@@ -36,6 +36,25 @@ import { FaChartBar, FaVideo, FaProjectDiagram, FaFileAlt, FaAtom, FaStar, FaRob
 import { IconType } from 'react-icons'
 import { highlightData } from '../utils/highlightData'
 import { publicationVenueColors, terminalPalette } from '@/config/theme'
+import { getPublicationBadgeStyle, sortPublicationBadges } from '@/utils/publicationBadges'
+
+const getPublicationTime = (pub: any) => {
+  const date = pub.sortDate || pub.conferenceDate || pub.presentationDate || pub.acceptedDate || pub.publicationDate
+  if (date) {
+    const parsed = Date.parse(date)
+    if (!Number.isNaN(parsed)) return parsed
+  }
+  return new Date(`${pub.year ?? 0}-12-31`).getTime()
+}
+
+const primaryResourceKeys = ['paper', 'arxiv', 'code', 'projectPage'] as const
+
+const getExtraResourceCount = (links: unknown) => {
+  if (!links || typeof links !== 'object') return 0
+  return Object.entries(links as Record<string, unknown>).filter(([key, url]) =>
+    typeof url === 'string' && !primaryResourceKeys.includes(key as typeof primaryResourceKeys[number])
+  ).length
+}
 
 /* ── Emoji → Icon mapping ─────────────────────────────────────── */
 const emojiIconMap: Record<string, IconType> = {
@@ -130,10 +149,11 @@ const PublicationsTerminal: React.FC = () => {
       filtered = filtered.filter(pub => pub.venueType === selectedVenue)
     }
     
-    // Sort by year (newest first), then by month
+    // Sort by explicit chronology when available, then by year.
     filtered.sort((a, b) => {
-      if (b.year !== a.year) return b.year - a.year
-      return 0
+      const byDate = getPublicationTime(b) - getPublicationTime(a)
+      if (byDate !== 0) return byDate
+      return b.year - a.year
     })
     
     return filtered
@@ -199,6 +219,10 @@ const PublicationsTerminal: React.FC = () => {
     setImagePreview({ src, alt: alt ?? 'publication preview' })
     openImageModal()
   }, [openImageModal])
+
+  const renderPublicationBadge = (label: string, kind: 'venue' | 'venueType' | 'special') => (
+    <Badge {...getPublicationBadgeStyle(label, kind, isDark)}>{label}</Badge>
+  )
   
   return (
     <Box w="full" minH="100vh" bg={useColorModeValue('gray.50', 'gray.900')} py={8}>
@@ -419,7 +443,7 @@ const PublicationsTerminal: React.FC = () => {
             >
               {!isMobile && <Text w="320px" mr={6}>PREVIEW</Text>}
               <Text flex="1">PUBLICATION</Text>
-              {!isMobile && <Text w="150px">RESOURCES</Text>}
+              {!isMobile && <Text w="190px">RESOURCES</Text>}
               <Text w="50px" textAlign="center">MORE</Text>
             </Flex>
             
@@ -444,7 +468,7 @@ const PublicationsTerminal: React.FC = () => {
                   minH="200px"
                 >
                   {/* Featured Image Thumbnail */}
-                  {pub.featuredImage && !isMobile && (
+                  {!isMobile && (
                     <Box 
                       w="320px" 
                       h="180px"
@@ -453,33 +477,50 @@ const PublicationsTerminal: React.FC = () => {
                       display="flex"
                       alignItems="center"
                       justifyContent="center"
-                      bg={isDark ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.8)'}
+                      bg={pub.featuredImage
+                        ? isDark ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.8)'
+                        : isDark ? 'rgba(255,255,255,0.02)' : 'rgba(42,118,156,0.04)'
+                      }
                       borderRadius="lg"
                       border={`1px solid ${termBorder}`}
+                      borderStyle={pub.featuredImage ? 'solid' : 'dashed'}
                       overflow="hidden"
-                      cursor="zoom-in"
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => showImagePreview(pub.featuredImage, `${pub.title} thumbnail`)}
-                      onKeyDown={(event) => {
+                      cursor={pub.featuredImage ? 'zoom-in' : 'pointer'}
+                      role={pub.featuredImage ? 'button' : undefined}
+                      tabIndex={pub.featuredImage ? 0 : undefined}
+                      onClick={pub.featuredImage ? (event: React.MouseEvent) => {
+                        event.stopPropagation()
+                        showImagePreview(pub.featuredImage, `${pub.title} thumbnail`)
+                      } : undefined}
+                      onKeyDown={pub.featuredImage ? (event: React.KeyboardEvent) => {
                         if (event.key === 'Enter' || event.key === ' ') {
                           event.preventDefault()
+                          event.stopPropagation()
                           showImagePreview(pub.featuredImage, `${pub.title} thumbnail`)
                         }
-                      }}
+                      } : undefined}
                     >
-                      <Image
-                        src={pub.featuredImage}
-                        alt={`${pub.title} thumbnail`}
-                        w="full"
-                        h="full"
-                        objectFit="contain"
-                        p={3}
-                        transition="transform 0.2s"
-                        _hover={{
-                          transform: 'scale(1.05)'
-                        }}
-                      />
+                      {pub.featuredImage ? (
+                        <Image
+                          src={pub.featuredImage}
+                          alt={`${pub.title} thumbnail`}
+                          w="full"
+                          h="full"
+                          objectFit="contain"
+                          p={3}
+                          transition="transform 0.2s"
+                          _hover={{
+                            transform: 'scale(1.05)'
+                          }}
+                        />
+                      ) : (
+                        <VStack spacing={2} color={termSecondary}>
+                          <Icon as={FaFileAlt} boxSize="22px" opacity={0.55} />
+                          <Text fontSize="2xs" fontWeight="bold" letterSpacing="0.04em">
+                            NO PREVIEW
+                          </Text>
+                        </VStack>
+                      )}
                     </Box>
                   )}
                   
@@ -496,67 +537,33 @@ const PublicationsTerminal: React.FC = () => {
                     {/* Venue, Year and Special Badges */}
                     <HStack spacing={1} mb={1} flexWrap="wrap">
                       {/* Venue Badge */}
-                      <Badge
-                        bg={venueColors[pub.venueType].bg}
-                        color={venueColors[pub.venueType].fg}
-                        fontSize="xs"
-                        px={2}
-                        py={0.5}
-                        fontWeight="bold"
-                      >
-                        {pub.venue && String(pub.year) && pub.venue.includes(String(pub.year))
+                      {renderPublicationBadge(
+                        pub.venue && String(pub.year) && pub.venue.includes(String(pub.year))
                           ? pub.venue
-                          : `${pub.venue} ${pub.year}`}
-                      </Badge>
+                          : `${pub.venue} ${pub.year}`,
+                        'venue'
+                      )}
                       
                       {/* Venue Type Badge */}
-                      <Badge
-                        colorScheme={
-                          pub.venueType === 'conference' ? 'blue' :
-                          pub.venueType === 'workshop' ? 'purple' :
-                          pub.venueType === 'demo' ? 'orange' :
-                          'green'
-                        }
-                        fontSize="2xs"
-                        px={1.5}
-                        py={0}
-                      >
-                        {venueColors[pub.venueType].label}
-                      </Badge>
+                      {renderPublicationBadge(venueColors[pub.venueType].label, 'venueType')}
                       
                       {/* Special Badges */}
-                      {pub.specialBadges && pub.specialBadges.map((badge, i) => (
-                        <Badge
-                          key={i}
-                          colorScheme={
-                            badge === 'Best Paper' ? 'red' :
-                            badge === 'Oral' ? 'orange' :
-                            badge === 'Spotlight' ? 'yellow' :
-                            badge === 'Main Track' ? 'blue' :
-                            badge === 'First Author' ? 'green' :
-                            badge === 'Corresponding' ? 'purple' :
-                            badge === 'Demo' ? 'teal' :
-                            badge === 'Co-First' ? 'cyan' :
-                            'gray'
-                          }
-                          fontSize="2xs"
-                          px={1}
-                          py={0}
-                        >
-                          {badge}
-                        </Badge>
+                      {pub.specialBadges && sortPublicationBadges(pub.specialBadges).map((badge, i) => (
+                        <React.Fragment key={`${badge}-${i}`}>
+                          {renderPublicationBadge(badge, 'special')}
+                        </React.Fragment>
                       ))}
                     </HStack>
                     <Text fontSize="xs" color={termSecondary}>
                       {pub.authors.map((author, i) => {
                         const cleanAuthor = author.replace('*', '')
-                        const hasAsterisk = author.includes('*')
+                        const hasAsterisk = author.includes('*') || Boolean(pub.coFirstAuthors?.includes(cleanAuthor))
                         const isOwner = (siteOwner.name.authorVariants as readonly string[]).includes(cleanAuthor)
                         
                         return (
                           <Text as="span" key={i}>
                             {isOwner ? (
-                              <Text as="span" color={termSuccess} fontWeight="bold">
+                              <Text as="span" color="cyan.400" fontWeight="bold">
                                 {cleanAuthor}
                                 {hasAsterisk && <Text as="sup" color={termWarning}>*</Text>}
                                 {pub.isFirstAuthor && i === 0 && !hasAsterisk && " (1st)"}
@@ -583,11 +590,18 @@ const PublicationsTerminal: React.FC = () => {
                   
                   {/* Resources */}
                   {!isMobile && (
-                    <HStack w="150px" spacing={1}>
+                    <HStack w="190px" spacing={1} flexWrap="wrap">
                       {pub.links.paper && (
                         <Tooltip label="Paper">
                           <Link href={pub.links.paper} isExternal onClick={(e) => e.stopPropagation()}>
                             <Badge colorScheme="blue" fontSize="2xs">PDF</Badge>
+                          </Link>
+                        </Tooltip>
+                      )}
+                      {pub.links.arxiv && (
+                        <Tooltip label="arXiv abstract">
+                          <Link href={pub.links.arxiv} isExternal onClick={(e) => e.stopPropagation()}>
+                            <Badge colorScheme="red" fontSize="2xs">ARXIV</Badge>
                           </Link>
                         </Tooltip>
                       )}
@@ -605,8 +619,8 @@ const PublicationsTerminal: React.FC = () => {
                           </Link>
                         </Tooltip>
                       )}
-                      {Object.keys(pub.links).length > 3 && (
-                        <Badge colorScheme="gray" fontSize="2xs">+{Object.keys(pub.links).length - 3}</Badge>
+                      {getExtraResourceCount(pub.links) > 0 && (
+                        <Badge colorScheme="gray" fontSize="2xs">+{getExtraResourceCount(pub.links)}</Badge>
                       )}
                     </HStack>
                   )}
@@ -633,6 +647,21 @@ const PublicationsTerminal: React.FC = () => {
                     <Flex gap={4} flexDirection={isMobile ? 'column' : 'row'}>
                       {/* Left side - Text content */}
                       <Box flex="1">
+                        {/* Abstract */}
+                        {(pub.publicationDate || pub.acceptedDate || pub.presentationDate || pub.conferenceDate) && (
+                          <Box mb={3}>
+                            <Text fontSize="xs" color={termInfo} mb={1}>
+                              ── VENUE & DATES ───────
+                            </Text>
+                            <HStack spacing={2} flexWrap="wrap">
+                              {pub.publicationDate && <Badge colorScheme="blue" fontSize="2xs">Published {pub.publicationDate}</Badge>}
+                              {pub.acceptedDate && <Badge colorScheme="green" fontSize="2xs">Accepted {pub.acceptedDate}</Badge>}
+                              {pub.presentationDate && <Badge colorScheme="purple" fontSize="2xs">Presentation {pub.presentationDate}</Badge>}
+                              {pub.conferenceDate && <Badge colorScheme="purple" fontSize="2xs">Conference {pub.conferenceDate}</Badge>}
+                            </HStack>
+                          </Box>
+                        )}
+
                         {/* Abstract */}
                         {pub.abstract && (
                           <Box mb={3}>

@@ -3,6 +3,7 @@
     "home": "首页",
     "publications": "学术论文",
     "experience": "工作经历",
+    "honors": "荣誉",
     "projects": "项目展示",
     "articles": "博客文章",
     "guide": "使用指南",
@@ -34,7 +35,11 @@
   },
   "hero": {
     "greeting": "你好，我是",
-    "sometimesI": "我有时会"
+    "sometimesI": "我有时会",
+    "currentResearch": "当前研究",
+    "education": "教育背景",
+    "withAdvisor": "导师：{{advisor}}",
+    "email": "邮箱"
   },
   "footer": {
     "poweredBy": "由以下技术驱动"
@@ -53,11 +58,11 @@
     "active": "在职",
     "noPositions": "没有匹配当前筛选条件的职位。",
     "typeHelp": "type 'help'",
-    "roleResearch": "Research",
-    "roleMLE": "MLE",
-    "roleSDE": "SDE",
-    "roleTeaching": "Teaching",
-    "roleLeadership": "Leadership"
+    "roleResearch": "研究",
+    "roleMLE": "机器学习工程",
+    "roleSDE": "软件开发",
+    "roleTeaching": "教学",
+    "roleLeadership": "组织"
   },
   "projects": {
     "all": "全部",

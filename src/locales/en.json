@@ -3,6 +3,7 @@
     "home": "Home",
     "publications": "Publications",
     "experience": "Experience",
+    "honors": "Honors",
     "projects": "Projects",
     "articles": "Articles",
     "guide": "Guide",
@@ -34,7 +35,11 @@
   },
   "hero": {
     "greeting": "Hi there, I'm",
-    "sometimesI": "Sometimes I"
+    "sometimesI": "Sometimes I",
+    "currentResearch": "CURRENT RESEARCH",
+    "education": "EDUCATION",
+    "withAdvisor": "w/ {{advisor}}",
+    "email": "email"
   },
   "footer": {
     "poweredBy": "Powered by"

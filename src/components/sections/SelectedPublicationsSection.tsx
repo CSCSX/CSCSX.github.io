@@ -1,11 +1,23 @@
-import { Box, Container, VStack, HStack, Text, Heading, Flex, Link,
+import { Badge, Box, Container, VStack, HStack, Text, Heading, Flex, Link,
   Image, Collapse, useDisclosure, Modal, ModalOverlay, ModalContent, ModalBody, ModalCloseButton,
-  useColorModeValue } from '@chakra-ui/react'
+  useColorMode, useColorModeValue } from '@chakra-ui/react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { selectedPublicationIds } from '@/site.config'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 import DynamicIcon from '../DynamicIcon'
+import { getPublicationBadgeStyle, sortPublicationBadges } from '@/utils/publicationBadges'
+
+const getCleanAuthor = (author: string) => author.replace(/\*/g, '').trim()
+
+const getPublicationTime = (pub: any) => {
+  const date = pub.sortDate || pub.conferenceDate || pub.presentationDate || pub.acceptedDate || pub.publicationDate
+  if (date) {
+    const parsed = Date.parse(date)
+    if (!Number.isNaN(parsed)) return parsed
+  }
+  return new Date(`${pub.year ?? 0}-12-31`).getTime()
+}
 
 const PubLink = ({ href, icon, label }: { href: string; icon: string; label: string }) => (
   <Link href={href} isExternal _hover={{ textDecoration: 'none' }}>
@@ -22,11 +34,19 @@ const PubLink = ({ href, icon, label }: { href: string; icon: string; label: str
   </Link>
 )
 
+const PublicationBadge = ({ label, kind }: { label: string; kind: 'venue' | 'venueType' | 'special' }) => {
+  const { colorMode } = useColorMode()
+  return <Badge {...getPublicationBadgeStyle(label, kind, colorMode === 'dark')}>{label}</Badge>
+}
+
 const PublicationCard = ({ pub }: { pub: any }) => {
   const { t } = useTranslation()
+  const { siteOwner } = useLocalizedData()
   const { isOpen: isAbstractOpen, onToggle: onToggleAbstract } = useDisclosure()
   const { isOpen: isImageOpen, onOpen: onImageOpen, onClose: onImageClose } = useDisclosure()
   const borderColor = useColorModeValue('gray.200', 'gray.700')
+  const ownerNames = siteOwner.name.authorVariants as readonly string[]
+  const isOwnerAuthor = (author: string) => ownerNames.includes(getCleanAuthor(author))
 
   return (
     <Box p={[4, 5, 6]} bg={useColorModeValue('white', 'gray.800')} borderRadius="md" border="1px solid" borderColor={borderColor} transition="all 0.2s" _hover={{ borderColor: useColorModeValue('cyan.300', 'cyan.600') }}>
@@ -43,31 +63,54 @@ const PublicationCard = ({ pub }: { pub: any }) => {
         <VStack align="start" spacing={2.5} flex={1} justify="center">
           <HStack spacing={2} flexWrap="wrap" align="center">
             <Box h="2px" w="16px" bg="cyan.400" borderRadius="full" />
-            <Text fontSize="xs" fontFamily="mono" color="cyan.400" fontWeight="semibold" letterSpacing="wide" textTransform="uppercase">
-              {pub.venue && String(pub.year) && pub.venue.includes(String(pub.year)) ? pub.venue : `${pub.venue} ${pub.year}`}
-            </Text>
-            {pub.venueType && <Text fontSize="2xs" color={useColorModeValue('gray.400', 'gray.500')} fontFamily="mono">/ {pub.venueType}</Text>}
+            <PublicationBadge
+              label={pub.venue && String(pub.year) && pub.venue.includes(String(pub.year)) ? pub.venue : `${pub.venue} ${pub.year}`}
+              kind="venue"
+            />
+            {pub.venueType && <PublicationBadge label={String(pub.venueType).toUpperCase()} kind="venueType" />}
           </HStack>
+          {(pub.publicationDate || pub.acceptedDate || pub.presentationDate || pub.conferenceDate) && (
+            <HStack spacing={2} flexWrap="wrap">
+              {pub.publicationDate && (
+                <Text fontSize="2xs" color={useColorModeValue('gray.500', 'gray.400')} fontFamily="mono">
+                  Published: {pub.publicationDate}
+                </Text>
+              )}
+              {pub.acceptedDate && (
+                <Text fontSize="2xs" color={useColorModeValue('green.600', 'green.300')} fontFamily="mono">
+                  Accepted: {pub.acceptedDate}
+                </Text>
+              )}
+              {pub.presentationDate && (
+                <Text fontSize="2xs" color={useColorModeValue('purple.600', 'purple.300')} fontFamily="mono">
+                  Presentation: {pub.presentationDate}
+                </Text>
+              )}
+              {pub.conferenceDate && (
+                <Text fontSize="2xs" color={useColorModeValue('purple.600', 'purple.300')} fontFamily="mono">
+                  Conference: {pub.conferenceDate}
+                </Text>
+              )}
+            </HStack>
+          )}
           <Heading size="sm" lineHeight="tall" fontWeight="semibold" color={useColorModeValue('gray.800', 'gray.100')}>{pub.title}</Heading>
           <VStack align="start" spacing={1.5} w="full">
             <Text fontSize="xs" color={useColorModeValue('gray.500', 'gray.400')} lineHeight="base" noOfLines={2}>
               {pub.authors.map((author: string, idx: number) => {
-                const isHighlighted = pub.isCoFirst && pub.coFirstAuthors?.includes(author)
+                const cleanAuthor = getCleanAuthor(author)
+                const isOwner = isOwnerAuthor(author)
+                const isCoFirst = pub.isCoFirst && pub.coFirstAuthors?.includes(cleanAuthor)
                 return (
-                  <Text as="span" key={idx} fontWeight={isHighlighted ? 'semibold' : 'normal'} color={isHighlighted ? useColorModeValue('gray.700', 'gray.200') : undefined}>
-                    {author}{isHighlighted && <Text as="sup" fontSize="2xs" color="cyan.400">*</Text>}{idx < pub.authors.length - 1 && ', '}
+                  <Text as="span" key={idx} fontWeight={isOwner || isCoFirst ? 'bold' : 'normal'} color={isOwner ? 'cyan.400' : isCoFirst ? useColorModeValue('gray.700', 'gray.200') : undefined}>
+                    {cleanAuthor}{isCoFirst && <Text as="sup" fontSize="2xs" color="cyan.400">*</Text>}{idx < pub.authors.length - 1 && ', '}
                   </Text>
                 )
               })}
             </Text>
             {pub.specialBadges && pub.specialBadges.length > 0 && (
               <HStack spacing={1.5} flexWrap="wrap">
-                {pub.specialBadges.map((badge: string) => (
-                  <Text key={badge} fontSize="2xs" fontFamily="mono" px={2} py={0.5} borderRadius="sm" border="1px solid"
-                    borderColor={badge === 'First Author' || badge === 'Co-First' ? useColorModeValue('cyan.200', 'cyan.700') : badge === 'Oral' || badge === 'Spotlight' || badge === 'Best Paper' ? useColorModeValue('orange.200', 'orange.700') : useColorModeValue('gray.200', 'gray.600')}
-                    color={badge === 'First Author' || badge === 'Co-First' ? useColorModeValue('cyan.600', 'cyan.300') : badge === 'Oral' || badge === 'Spotlight' || badge === 'Best Paper' ? useColorModeValue('orange.600', 'orange.300') : useColorModeValue('gray.500', 'gray.400')}
-                    bg={badge === 'First Author' || badge === 'Co-First' ? useColorModeValue('cyan.50', 'whiteAlpha.50') : badge === 'Oral' || badge === 'Spotlight' || badge === 'Best Paper' ? useColorModeValue('orange.50', 'whiteAlpha.50') : 'transparent'}
-                  >{badge}</Text>
+                {sortPublicationBadges(pub.specialBadges).map((badge: string) => (
+                  <PublicationBadge key={badge} label={badge} kind="special" />
                 ))}
                 {pub.isCoFirst && <Text fontSize="2xs" color={useColorModeValue('gray.400', 'gray.500')} fontStyle="italic">{t('about.equalContribution')}</Text>}
               </HStack>
@@ -127,7 +170,9 @@ const SelectedPublicationsSection: React.FC = () => {
   const { publications } = useLocalizedData()
 
   const selectedPubs = useMemo(
-    () => publications.filter((pub) => selectedPublicationIds.has(pub.id)),
+    () => publications
+      .filter((pub) => selectedPublicationIds.has(pub.id))
+      .sort((a, b) => getPublicationTime(b) - getPublicationTime(a)),
     [publications]
   )
 
