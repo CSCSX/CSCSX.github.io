@@ -116,7 +116,7 @@ const AccomplishmentsTerminal: React.FC = () => {
   const { t } = useTranslation()
   const { awards } = useLocalizedData()
   return (
-    <Container maxW={["full", "full", "7xl"]} px={[2, 4, 8]}>
+    <Container id="honors" maxW={["full", "full", "7xl"]} px={[2, 4, 8]} scrollMarginTop={["72px", "80px", "96px"]}>
       <Heading size={["sm", "md"]} mb={3}>{t('about.awardsAndHonors')}</Heading>
       <Text fontSize="xs" color={useColorModeValue('gray.500', 'gray.400')} mb={4}>
         {awards.length} {t('about.awardsSpanning')} {new Set(awards.map(a => a.kind)).size} {t('about.categories')}

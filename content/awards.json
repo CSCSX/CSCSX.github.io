@@ -1,27 +1,62 @@
 [
   {
-    "title": "Best Duo Award — Cookie & Lucas Play Session",
-    "org": "Living Room Championship",
-    "date": "Dec 2024",
+    "title": "Outstanding Graduate",
+    "org": "Nanjing University",
+    "date": "Jun 2025",
+    "kind": "honor"
+  },
+  {
+    "title": "CCF Qihang Program Outstanding Undergraduate, invited to CNCC 2023, one of 3 from NJU",
+    "org": "China Computer Federation",
+    "date": "Oct 2023",
+    "kind": "honor"
+  },
+  {
+    "title": "Bailu Scholarship, sole recipient, RMB 10,000",
+    "org": "Nanjing University",
+    "date": "Oct 2023",
+    "kind": "scholarship"
+  },
+  {
+    "title": "ICPC Asia Shenyang Regional Silver Medal",
+    "org": "International Collegiate Programming Contest",
+    "date": "2023",
     "kind": "competition"
   },
   {
-    "title": "1st Place in Neighborhood Paw Shake Contest",
-    "org": "Dog Park Community",
-    "date": "Apr 2024",
-    "kind": "hackathon"
+    "title": "ICPC Asia Nanjing Regional Silver Medal",
+    "org": "International Collegiate Programming Contest",
+    "date": "2023",
+    "kind": "competition"
   },
   {
-    "title": "Fluffy Companion Fellowship",
-    "org": "National Treat Foundation",
-    "date": "Sep 2023",
-    "kind": "scholarship",
-    "link": "#"
+    "title": "CCPC Qinhuangdao Contest Site Silver Medal",
+    "org": "China Collegiate Programming Contest",
+    "date": "2023",
+    "kind": "competition"
   },
   {
-    "title": "Top Cuddler (top 5% of graduating class)",
-    "org": "Home Sweet Home Academy",
-    "date": "May 2022",
-    "kind": "honor"
+    "title": "ICPC Asia Xi'an Regional Silver Medal",
+    "org": "International Collegiate Programming Contest",
+    "date": "2022",
+    "kind": "competition"
+  },
+  {
+    "title": "CCPC Weihai Contest Site Silver Medal",
+    "org": "China Collegiate Programming Contest",
+    "date": "2022",
+    "kind": "competition"
+  },
+  {
+    "title": "Tencent Scholarship, 2 recipients, RMB 8,000",
+    "org": "Nanjing University",
+    "date": "Oct 2022",
+    "kind": "scholarship"
+  },
+  {
+    "title": "27th CCF CSP Certification, 355 points, top 1.43%",
+    "org": "China Computer Federation",
+    "date": "Sep 2022",
+    "kind": "competition"
   }
 ]

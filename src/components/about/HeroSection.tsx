@@ -120,6 +120,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
               </MotionText>
             </MotionText>
 
+            {/*
             <HStack
               spacing={[1, 2]}
               mb={[2, 3, 4]}
@@ -154,6 +155,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                 </MotionBox>
               </Box>
             </HStack>
+            */}
 
 
             <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
@@ -164,7 +166,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                 {research.length > 0 && (
                   <VStack align="start" spacing={2}>
                     <Heading size="xs" color={textColor} textTransform="uppercase" letterSpacing="wider" fontSize="2xs">
-                      Current Research
+                      {t('hero.currentResearch')}
                     </Heading>
                     {research.map((item, index) => {
                       const logo = researchLogos[item.lab]
@@ -181,7 +183,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                             <VStack align="start" spacing={0} flex={1}>
                               <Text fontSize={["xs", "sm"]} fontWeight="medium" lineHeight="short" color={headingColor}>{item.lab}</Text>
                               <Text fontSize="2xs" color={textColor} lineHeight="short" noOfLines={1}>
-                                {item.advisor ? `w/ ${item.advisor}` : item.focus}
+                                {item.advisor ? t('hero.withAdvisor', { advisor: item.advisor }) : item.focus}
                               </Text>
                             </VStack>
                           </HStack>
@@ -193,7 +195,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                 {education.length > 0 && (
                   <VStack align="start" spacing={2}>
                     <Heading size="xs" color={textColor} textTransform="uppercase" letterSpacing="wider" fontSize="2xs">
-                      Education
+                      {t('hero.education')}
                     </Heading>
                     {education.map((item, index) => {
                       const logo = educationLogos[item.institution]
@@ -229,16 +231,20 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                 <Link href={`mailto:${siteOwner.contact.academicEmail}`} isExternal _hover={{ textDecoration: 'none' }}>
                   <HStack spacing={1.5} color={textColor} transition="all 0.15s" _hover={{ color: 'cyan.400' }}>
                     <DynamicIcon name="FaEnvelope" boxSize={3.5} />
-                    <Text fontSize="xs" fontFamily="mono">email</Text>
+                    <Text fontSize="xs" fontFamily="mono">{t('hero.email')}</Text>
                   </HStack>
                 </Link>
-                <Text color={textColor} opacity={0.2}>/</Text>
-                <Link href={siteOwner.social.linkedin} isExternal _hover={{ textDecoration: 'none' }}>
-                  <HStack spacing={1.5} color={textColor} transition="all 0.15s" _hover={{ color: 'cyan.400' }}>
-                    <DynamicIcon name="FaLinkedin" boxSize={3.5} />
-                    <Text fontSize="xs" fontFamily="mono">linkedin</Text>
-                  </HStack>
-                </Link>
+                {siteOwner.social.linkedin && (
+                  <>
+                    <Text color={textColor} opacity={0.2}>/</Text>
+                    <Link href={siteOwner.social.linkedin} isExternal _hover={{ textDecoration: 'none' }}>
+                      <HStack spacing={1.5} color={textColor} transition="all 0.15s" _hover={{ color: 'cyan.400' }}>
+                        <DynamicIcon name="FaLinkedin" boxSize={3.5} />
+                        <Text fontSize="xs" fontFamily="mono">linkedin</Text>
+                      </HStack>
+                    </Link>
+                  </>
+                )}
               </HStack>
             </Flex>
           </VStack>

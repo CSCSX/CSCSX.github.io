@@ -2,66 +2,78 @@
   "education": {
     "courses": [
       {
-        "course": "撒娇科学硕士",
-        "institution": "Yaoyao 的膝盖实验室",
-        "year": "2024-2026"
+        "course": "博士生，计算机学院",
+        "institution": "北京大学",
+        "year": "2025 - 至今"
       },
       {
-        "course": "乖乖艺术学士",
-        "institution": "温馨小窝",
-        "year": "2020-2024"
+        "course": "计算机科学与技术本科",
+        "institution": "南京大学",
+        "year": "2021 - 2025"
       }
     ]
   },
-  "reviewing": [
-    { "venue": "国际零食公平会议 2026", "role": "审稿人" },
-    { "venue": "跨物种玩耍动力学研讨会 2025", "role": "审稿人" }
-  ],
+  "reviewing": [],
   "timeline": [
     {
-      "title": "资深撒娇研究员",
-      "company": "温暖角落",
-      "companyUrl": "#",
-      "location": "Yaoyao 身边",
-      "start": "2024-09-01",
-      "category": "research",
+      "title": "博士生",
+      "company": "Human-Machine-Intelligence Lab, 北京大学",
+      "companyUrl": "https://pku-hmi-lab.github.io/HMI-Web/",
+      "location": "北京，中国",
+      "start": "2025-09-01",
+      "category": "academic",
       "roleType": "research",
       "isCurrent": true,
-      "summary": "研究方向：取暖行为优化和人类距离最小化。",
+      "summary": "在仉尚航教授指导下开展具身智能方向研究。",
       "highlights": [
-        "在居家办公时段实现了 100% 的膝盖占领率。",
-        "发现握手可将零食获取率提升 60%。",
-        "与 Lucas 合著了一篇关于最优阳光共享时间表的论文。"
+        "研究具身大模型（VLA、WM、WAM）与强化学习。",
+        "关注面向具身智能体的策略学习与机器人操作。",
+        "就读于北京大学计算机学院。"
       ]
     },
     {
-      "title": "初级玩耍伙伴",
-      "company": "Lucas & Cookie 联合公司",
-      "companyUrl": "#",
-      "location": "客厅",
-      "start": "2023-01-15",
-      "end": "2024-05-20",
+      "title": "研究实习生",
+      "company": "北京智源人工智能研究院",
+      "companyUrl": "https://www.baai.ac.cn/",
+      "location": "北京，中国",
+      "start": "2024-07-01",
+      "end": "2026-04-30",
       "category": "research",
       "roleType": "research",
+      "summary": "从事具身智能方向研究实习。",
       "highlights": [
-        "与布偶猫弟弟 Lucas 开发了跨物种玩耍协议。",
-        "优化了追逐翻滚序列，实现最大乐趣与最小家具损伤。",
-        "在年度客厅玩耍大赛中获得最佳搭档奖。"
+        "开展具身智能与机器人学习相关研究。",
+        "探索具身大模型（VLA、WM、WAM）在泛化机器人行为中的应用。"
       ]
     },
     {
-      "title": "零食品鉴实习生",
-      "company": "厨房台面实验室",
-      "companyUrl": "#",
-      "location": "厨房",
-      "start": "2025-06-01",
-      "end": "2025-08-31",
+      "title": "研究实习生",
+      "company": "Inceptio Technology",
+      "companyUrl": "https://www.inceptio.ai/",
+      "location": "中国",
+      "start": "2024-01-01",
+      "end": "2024-06-30",
       "category": "industry",
-      "roleType": "sde",
+      "roleType": "mle",
+      "summary": "从事面向节油规划的强化学习研究。",
       "highlights": [
-        "使用先进的闻一闻尝一尝方法评估了 200+ 种零食。",
-        "将零食浪费率降至 0%（全部样品已消耗）。",
-        "开发了握手换零食流水线，吞吐量提升 3 倍。"
+        "研究用于节油规划的强化学习方法。",
+        "将策略优化与自动驾驶、物流场景结合。"
+      ]
+    },
+    {
+      "title": "本科生",
+      "company": "南京大学",
+      "companyUrl": "https://www.nju.edu.cn/",
+      "location": "南京，中国",
+      "start": "2021-09-01",
+      "end": "2025-06-30",
+      "category": "academic",
+      "roleType": "research",
+      "summary": "计算机科学与技术专业本科。",
+      "highlights": [
+        "就读于南京大学计算机科学与技术系。",
+        "打下计算机科学、机器学习与研究工程基础。"
       ]
     }
   ]

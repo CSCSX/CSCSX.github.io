@@ -8,13 +8,19 @@ import { Link, useLocation } from 'react-router-dom'
 import { FaGithub, FaLinkedin, FaMedium, FaEnvelope } from 'react-icons/fa'
 import { SiGooglescholar } from 'react-icons/si'
 import { useTranslation } from 'react-i18next'
-import { navItems, siteOwner } from '@/site.config'
+import { navItems, siteConfig, siteOwner } from '@/site.config'
 
 const Navbar: React.FC = () => {
   const { colorMode, toggleColorMode } = useColorMode()
   const location = useLocation()
   const { isOpen, onOpen, onClose } = useDisclosure()
   const { t, i18n } = useTranslation()
+  const currentPath = `${location.pathname}${location.hash}`
+  const getIsActive = (path: string) => (
+    path.includes('#')
+      ? currentPath === path
+      : location.pathname === path && !location.hash
+  )
 
   const toggleLanguage = () => {
     i18n.changeLanguage(i18n.language === 'zh' ? 'en' : 'zh')
@@ -68,10 +74,12 @@ const Navbar: React.FC = () => {
           transition="opacity 0.15s"
         >
           <Image
-            src={`${import.meta.env.BASE_URL}logo-icon.svg`}
-            alt="TermHub"
+            src={`${import.meta.env.BASE_URL}images/${siteConfig.avatar}`}
+            alt="Sixiang Chen"
             h="28px"
             w="28px"
+            borderRadius="full"
+            objectFit="cover"
           />
         </ChakraLink>
 
@@ -83,7 +91,7 @@ const Navbar: React.FC = () => {
           mr={{ base: 0, md: 6 }}
         >
           {navItems.map((item) => {
-            const isActive = location.pathname === item.path
+            const isActive = getIsActive(item.path)
 
             return (
               <Link
@@ -170,7 +178,7 @@ const Navbar: React.FC = () => {
           <DrawerBody>
             <VStack align="stretch" spacing={3}>
               {navItems.map((item) => {
-                const isActive = location.pathname === item.path
+                const isActive = getIsActive(item.path)
                 return (
                   <ChakraLink
                     key={item.path}

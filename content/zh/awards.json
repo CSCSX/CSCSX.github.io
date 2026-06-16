@@ -1,27 +1,62 @@
 [
   {
-    "title": "最佳搭档奖 — Cookie & Lucas 玩耍大赛",
-    "org": "客厅锦标赛",
-    "date": "Dec 2024",
+    "title": "南京大学优秀毕业生",
+    "org": "南京大学",
+    "date": "2025-06",
+    "kind": "honor"
+  },
+  {
+    "title": "2023 年 CCF 启航计划优秀大学生，受邀参加 CNCC 2023，全校仅 3 人",
+    "org": "中国计算机学会",
+    "date": "2023-10",
+    "kind": "honor"
+  },
+  {
+    "title": "2023 年高额白鹭奖学金，仅 1 人，10000 元",
+    "org": "南京大学",
+    "date": "2023-10",
+    "kind": "scholarship"
+  },
+  {
+    "title": "国际大学生程序设计竞赛（ICPC）沈阳区域赛银牌",
+    "org": "国际大学生程序设计竞赛",
+    "date": "2023",
     "kind": "competition"
   },
   {
-    "title": "邻里握手大赛冠军",
-    "org": "狗公园社区",
-    "date": "Apr 2024",
-    "kind": "hackathon"
+    "title": "国际大学生程序设计竞赛（ICPC）南京区域赛银牌",
+    "org": "国际大学生程序设计竞赛",
+    "date": "2023",
+    "kind": "competition"
   },
   {
-    "title": "毛茸茸伙伴奖学金",
-    "org": "国家零食基金会",
-    "date": "Sep 2023",
-    "kind": "scholarship",
-    "link": "#"
+    "title": "中国大学生程序设计竞赛（CCPC）秦皇岛分站赛银牌",
+    "org": "中国大学生程序设计竞赛",
+    "date": "2023",
+    "kind": "competition"
   },
   {
-    "title": "最佳撒娇奖（毕业班前 5%）",
-    "org": "温馨小窝学院",
-    "date": "May 2022",
-    "kind": "honor"
+    "title": "国际大学生程序设计竞赛（ICPC）西安区域赛银牌",
+    "org": "国际大学生程序设计竞赛",
+    "date": "2022",
+    "kind": "competition"
+  },
+  {
+    "title": "中国大学生程序设计竞赛（CCPC）威海分站赛银牌",
+    "org": "中国大学生程序设计竞赛",
+    "date": "2022",
+    "kind": "competition"
+  },
+  {
+    "title": "2022 年高额腾讯奖学金，仅 2 人，8000 元",
+    "org": "南京大学",
+    "date": "2022-10",
+    "kind": "scholarship"
+  },
+  {
+    "title": "第 27 次 CCF CSP 认证 355 分，排名前 1.43%",
+    "org": "中国计算机学会",
+    "date": "2022-09",
+    "kind": "competition"
   }
 ]

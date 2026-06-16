@@ -2,66 +2,78 @@
   "education": {
     "courses": [
       {
-        "course": "Master of Cuddle Sciences",
-        "institution": "Yaoyao's Lap Lab",
-        "year": "2024-2026"
+        "course": "PhD Student, School of Computer Science",
+        "institution": "Peking University",
+        "year": "2025 - Present"
       },
       {
-        "course": "Bachelor of Good Girl Arts",
-        "institution": "Home Sweet Home",
-        "year": "2020-2024"
+        "course": "B.S. in Computer Science and Technology",
+        "institution": "Nanjing University",
+        "year": "2021 - 2025"
       }
     ]
   },
-  "reviewing": [
-    { "venue": "International Conference on Treat Fairness 2026", "role": "Reviewer" },
-    { "venue": "Workshop on Cross-Species Play Dynamics 2025", "role": "Reviewer" }
-  ],
+  "reviewing": [],
   "timeline": [
     {
-      "title": "Senior Cuddle Researcher",
-      "company": "The Cozy Corner",
-      "companyUrl": "#",
-      "location": "Next to Yaoyao",
-      "start": "2024-09-01",
-      "category": "research",
+      "title": "PhD Student",
+      "company": "Human-Machine-Intelligence Lab, Peking University",
+      "companyUrl": "https://pku-hmi-lab.github.io/HMI-Web/",
+      "location": "Beijing, China",
+      "start": "2025-09-01",
+      "category": "academic",
       "roleType": "research",
       "isCurrent": true,
-      "summary": "Focus: warmth-seeking optimization and human-proximity maximization.",
+      "summary": "Research in embodied intelligence under the supervision of Prof. Shanghang Zhang.",
       "highlights": [
-        "Achieved 100% lap occupation rate during work-from-home hours.",
-        "Discovered that paw shakes increase treat yield by 60%.",
-        "Co-authored a paper with Lucas on optimal sunbeam sharing schedules."
+        "Focus on Vision-Language-Action models and reinforcement learning.",
+        "Study policy learning and robotic manipulation for embodied agents.",
+        "Affiliated with the School of Computer Science, Peking University."
       ]
     },
     {
-      "title": "Junior Play Companion",
-      "company": "Lucas & Cookie Inc.",
-      "companyUrl": "#",
-      "location": "Living Room",
-      "start": "2023-01-15",
-      "end": "2024-05-20",
+      "title": "Research Intern",
+      "company": "Beijing Academy of Artificial Intelligence",
+      "companyUrl": "https://www.baai.ac.cn/",
+      "location": "Beijing, China",
+      "start": "2024-07-01",
+      "end": "2026-04-30",
       "category": "research",
       "roleType": "research",
+      "summary": "Research internship in embodied intelligence.",
       "highlights": [
-        "Developed a multi-species play protocol with Ragdoll cat brother Lucas.",
-        "Optimized chase-and-tumble sequences for maximum fun with minimum furniture damage.",
-        "Won Best Duo Award at the annual living room play session."
+        "Work on embodied intelligence and robot learning research.",
+        "Explore Vision-Language-Action models for generalizable robotic behavior."
       ]
     },
     {
-      "title": "Treat Quality Intern",
-      "company": "Kitchen Counter Labs",
-      "companyUrl": "#",
-      "location": "Kitchen",
-      "start": "2025-06-01",
-      "end": "2025-08-31",
+      "title": "Research Intern",
+      "company": "Inceptio Technology",
+      "companyUrl": "https://www.inceptio.ai/",
+      "location": "China",
+      "start": "2024-01-01",
+      "end": "2024-06-30",
       "category": "industry",
-      "roleType": "sde",
+      "roleType": "mle",
+      "summary": "Reinforcement learning for fuel-saving planning.",
       "highlights": [
-        "Evaluated 200+ treat varieties using advanced sniff-and-taste methodology.",
-        "Reduced treat waste to 0% (consumed all samples).",
-        "Developed a paw-shake-to-treat conversion pipeline with 3x throughput improvement."
+        "Studied reinforcement learning methods for fuel-efficient planning.",
+        "Connected policy optimization with autonomous driving and logistics scenarios."
+      ]
+    },
+    {
+      "title": "Undergraduate Student",
+      "company": "Nanjing University",
+      "companyUrl": "https://www.nju.edu.cn/",
+      "location": "Nanjing, China",
+      "start": "2021-09-01",
+      "end": "2025-06-30",
+      "category": "academic",
+      "roleType": "research",
+      "summary": "Bachelor of Science in Computer Science and Technology.",
+      "highlights": [
+        "Completed undergraduate study in the Department of Computer Science and Technology.",
+        "Built foundations in computer science, machine learning, and research engineering."
       ]
     }
   ]

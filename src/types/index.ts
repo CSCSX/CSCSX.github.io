@@ -141,6 +141,11 @@ export interface Publication {
   venueType: 'conference' | 'workshop' | 'demo' | 'preprint'
   year: number
   month?: string
+  sortDate?: string
+  publicationDate?: string
+  acceptedDate?: string
+  presentationDate?: string
+  conferenceDate?: string
   status: 'accepted' | 'published' | 'preprint'
   abstract?: string
   keywords?: string[]

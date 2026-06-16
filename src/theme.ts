@@ -1,14 +1,39 @@
 import { extendTheme } from '@chakra-ui/react'
 
+const sansFont = [
+  'Inter',
+  'ui-sans-serif',
+  'system-ui',
+  '-apple-system',
+  'BlinkMacSystemFont',
+  '"Segoe UI"',
+  '"Noto Sans SC"',
+  '"PingFang SC"',
+  '"Hiragino Sans GB"',
+  '"Microsoft YaHei"',
+  'sans-serif',
+].join(', ')
+
+const monoFont = [
+  '"Cascadia Mono"',
+  '"SF Mono"',
+  'Consolas',
+  '"Liberation Mono"',
+  'Menlo',
+  '"Noto Sans Mono CJK SC"',
+  '"Microsoft YaHei"',
+  'monospace',
+].join(', ')
+
 const theme = extendTheme({
   config: {
-    initialColorMode: 'dark',
+    initialColorMode: 'light',
     useSystemColorMode: false,
   },
   fonts: {
-    body: '"SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
-    heading: '"SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
-    mono: '"SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
+    body: sansFont,
+    heading: sansFont,
+    mono: monoFont,
   },
   styles: {
     global: {

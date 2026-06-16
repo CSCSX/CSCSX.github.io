@@ -163,7 +163,7 @@ const Experience: React.FC = () => {
         break
       case 'cat':
         if (parts[1] === 'skills') out([
-          siteOwner.skills.join(' · '),
+          (siteOwner.skills ?? []).map((skill: any) => typeof skill === 'string' ? skill : skill.name).join(' · '),
         ])
         else out([`cat: ${parts[1] || ''}: not found`])
         break

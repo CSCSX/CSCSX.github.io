@@ -1,8 +1,8 @@
 {
-  "name": "terminal-portfolio-template",
+  "name": "cscsx-github-io",
   "private": true,
   "license": "GPL-3.0-only",
-  "author": "",
+  "author": "Sixiang Chen",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
