@@ -570,10 +570,10 @@ const PublicationsTerminal: React.FC = () => {
                                 {pub.isCorrespondingAuthor && " (†)"}
                               </Text>
                             ) : (
-                              <>
+                              <Text as="span" fontWeight={hasAsterisk ? 'bold' : 'normal'}>
                                 {cleanAuthor}
                                 {hasAsterisk && <Text as="sup" color={termWarning}>*</Text>}
-                              </>
+                              </Text>
                             )}
                             {i < pub.authors.length - 1 ? ", " : ""}
                           </Text>
