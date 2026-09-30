@@ -32,6 +32,9 @@ function App() {
               {features.experience && pages.experience && (
                 <Route path="/experience" element={<pages.experience />} />
               )}
+              {features.education && pages.education && (
+                <Route path="/education" element={<pages.education />} />
+              )}
               {features.guide !== false && pages.guide && (
                 <Route path="/guide" element={<pages.guide />} />
               )}

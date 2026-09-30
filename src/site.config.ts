@@ -38,6 +38,7 @@ export const navItems = [
   { path: '/', labelKey: 'nav.home' },
   ...(siteConfig.features.publications ? [{ path: '/publications', labelKey: 'nav.publications' }] : []),
   ...(siteConfig.features.experience ? [{ path: '/experience', labelKey: 'nav.experience' }] : []),
+  ...(siteConfig.features.education ? [{ path: '/education', labelKey: 'nav.education' }] : []),
   ...(siteConfig.sections?.includes('accomplishments') ? [{ path: '/#honors', labelKey: 'nav.honors' }] : []),
   ...(siteConfig.features.projects ? [{ path: '/projects', labelKey: 'nav.projects' }] : []),
   ...(siteConfig.features.articles ? [{ path: '/articles', labelKey: 'nav.articles' }] : []),

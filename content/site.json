@@ -25,7 +25,7 @@
   },
 
   "title": "Sixiang Chen",
-  "tagline": "PhD student at Peking University working on embodied intelligence, Vision-Language-Action models, and reinforcement learning.",
+  "tagline": "Second-year PhD student at Peking University working on embodied intelligence, Vision-Language-Action models, and reinforcement learning.",
   "avatar": "photo.png",
 
   "terminal": {
@@ -61,7 +61,7 @@
     "github": "https://github.com/CSCSX",
     "linkedin": "",
     "medium": "",
-    "googleScholar": "",
+    "googleScholar": "https://scholar.google.com/citations?user=IkA76yYAAAAJ",
     "twitter": "",
     "youtube": "",
     "bilibili": "",
@@ -77,6 +77,7 @@
     "projects": false,
     "articles": false,
     "experience": true,
+    "education": true,
     "news": true,
     "pets": false,
     "guide": false
@@ -84,14 +85,21 @@
 
   "heroSocialIcons": [
     { "platform": "github", "icon": "FaGithub", "label": "GitHub", "color": "#333333" },
+    { "platform": "googleScholar", "icon": "SiGooglescholar", "label": "Google Scholar", "color": "#4285F4" },
     { "platform": "blog", "icon": "FaGlobe", "label": "Homepage", "color": "#2a769c" }
   ],
 
   "selectedPublicationIds": [
+    "arxiv2026-worldecho",
+    "aaai2026-fastdrivevla",
+    "corl2026-safedojo",
     "cvpr2026-robo-dopamine",
     "neurips2025-ac-dit",
     "iclr2026-hybrid-vla",
     "cvpr2025-lift3d",
+    "arxiv2026-robodopamine-2",
+    "arxiv2026-worldsimprobe",
+    "arxiv2026-digital-to-physical",
     "submission2024-sc-mllm"
   ]
 }

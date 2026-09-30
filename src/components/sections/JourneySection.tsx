@@ -1,6 +1,7 @@
 import { Box, Container, VStack, HStack, Text, Heading, Flex, Link, useColorModeValue } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
+import type { JourneyPhase } from '@/types'
 
 /** Parse **bold** markers in text */
 const renderBoldText = (text: string, color: string, boldColor: string) => {
@@ -23,8 +24,76 @@ const JourneySection: React.FC = () => {
   const dotBorder = useColorModeValue('gray.300', 'gray.600')
   const dotBg = useColorModeValue('white', 'gray.800')
   const tagBg = useColorModeValue('gray.100', 'gray.800')
+  const orgColor = useColorModeValue('gray.400', 'gray.500')
+  const slashColor = useColorModeValue('gray.400', 'gray.600')
 
-  if (!about.journeyPhases || about.journeyPhases.length === 0) return null
+  const workPhases = about.journeyPhases ?? []
+  const eduPhases = about.educationPhases ?? []
+
+  if (workPhases.length === 0 && eduPhases.length === 0) return null
+
+  const renderGroup = (phases: JourneyPhase[], labelKey: string, linkHref: string, linkKey: string) => (
+    <Box w="full" mb={4}>
+      <HStack spacing={2} mb={1}>
+        <Text fontSize="xs" fontFamily="mono" color="cyan.400" fontWeight="semibold" textTransform="uppercase" letterSpacing="wide">
+          {t(labelKey)}
+        </Text>
+        <Box flex="1" h="1px" bg={lineColor} />
+      </HStack>
+
+      <Box w="full" position="relative">
+        <Box position="absolute" left={["7px", "7px", "7px"]} top="12px" bottom="12px" w="1px" bg={lineColor} />
+
+        <VStack spacing={0} align="stretch">
+          {phases.map((phase, index) => (
+            <Flex key={index} gap={[3, 4]} align="start" py={3} position="relative">
+              <Box flexShrink={0} mt="6px">
+                <Box
+                  w="14px" h="14px" borderRadius="full" border="2px solid"
+                  borderColor={index === phases.length - 1 ? 'cyan.400' : dotBorder}
+                  bg={index === phases.length - 1 ? 'cyan.400' : dotBg}
+                />
+              </Box>
+              <Box flex={1} pb={2}>
+                <HStack spacing={2} mb={1} flexWrap="wrap">
+                  <Text fontSize="2xs" fontFamily="mono" color="cyan.400" fontWeight="semibold" textTransform="uppercase" letterSpacing="wide">
+                    {phase.period}
+                  </Text>
+                  <Text fontSize="2xs" color={slashColor}>/</Text>
+                  <Text fontSize="2xs" fontFamily="mono" color={orgColor}>{phase.org}</Text>
+                </HStack>
+                <Text fontSize="sm" fontWeight="semibold" color={headingColor} mb={1}>{phase.title}</Text>
+                <Text fontSize="xs" lineHeight="tall" mb={2}>
+                  {renderBoldText(phase.description, textColor, boldColor)}
+                </Text>
+                {phase.tags && (
+                  <HStack spacing={1.5} flexWrap="wrap">
+                    {phase.tags.map((tag) => (
+                      <Text key={tag} fontSize="2xs" fontFamily="mono" color={textColor} px={1.5} py={0.5} bg={tagBg} borderRadius="sm">
+                        {tag}
+                      </Text>
+                    ))}
+                  </HStack>
+                )}
+              </Box>
+            </Flex>
+          ))}
+          {/* View all link */}
+          <Flex gap={[3, 4]} align="start" py={3} position="relative">
+            <Box flexShrink={0} mt="6px">
+              <Box w="14px" h="14px" borderRadius="full" border="2px dashed" borderColor={dotBorder} />
+            </Box>
+            <Link href={linkHref} _hover={{ textDecoration: 'none' }}>
+              <HStack spacing={2} color={textColor} fontSize="xs" fontFamily="mono" transition="all 0.15s" _hover={{ color: 'cyan.400' }} mt="3px">
+                <Text>{t(linkKey)}</Text>
+                <Text>→</Text>
+              </HStack>
+            </Link>
+          </Flex>
+        </VStack>
+      </Box>
+    </Box>
+  )
 
   return (
     <Box w="full">
@@ -35,57 +104,8 @@ const JourneySection: React.FC = () => {
           <Box flex="1" h="1px" bg={lineColor} />
         </Flex>
 
-        <Box w="full" position="relative">
-          <Box position="absolute" left={["7px", "7px", "7px"]} top="12px" bottom="12px" w="1px" bg={lineColor} />
-
-          <VStack spacing={0} align="stretch">
-            {about.journeyPhases.map((phase, index) => (
-              <Flex key={index} gap={[3, 4]} align="start" py={3} position="relative">
-                <Box flexShrink={0} mt="6px">
-                  <Box
-                    w="14px" h="14px" borderRadius="full" border="2px solid"
-                    borderColor={index === about.journeyPhases!.length - 1 ? 'cyan.400' : dotBorder}
-                    bg={index === about.journeyPhases!.length - 1 ? 'cyan.400' : dotBg}
-                  />
-                </Box>
-                <Box flex={1} pb={2}>
-                  <HStack spacing={2} mb={1} flexWrap="wrap">
-                    <Text fontSize="2xs" fontFamily="mono" color="cyan.400" fontWeight="semibold" textTransform="uppercase" letterSpacing="wide">
-                      {phase.period}
-                    </Text>
-                    <Text fontSize="2xs" color={useColorModeValue('gray.400', 'gray.600')}>/</Text>
-                    <Text fontSize="2xs" fontFamily="mono" color={useColorModeValue('gray.400', 'gray.500')}>{phase.org}</Text>
-                  </HStack>
-                  <Text fontSize="sm" fontWeight="semibold" color={headingColor} mb={1}>{phase.title}</Text>
-                  <Text fontSize="xs" lineHeight="tall" mb={2}>
-                    {renderBoldText(phase.description, textColor, boldColor)}
-                  </Text>
-                  {phase.tags && (
-                    <HStack spacing={1.5} flexWrap="wrap">
-                      {phase.tags.map((tag) => (
-                        <Text key={tag} fontSize="2xs" fontFamily="mono" color={textColor} px={1.5} py={0.5} bg={tagBg} borderRadius="sm">
-                          {tag}
-                        </Text>
-                      ))}
-                    </HStack>
-                  )}
-                </Box>
-              </Flex>
-            ))}
-            {/* View all link */}
-            <Flex gap={[3, 4]} align="start" py={3} position="relative">
-              <Box flexShrink={0} mt="6px">
-                <Box w="14px" h="14px" borderRadius="full" border="2px dashed" borderColor={dotBorder} />
-              </Box>
-              <Link href="/experience" _hover={{ textDecoration: 'none' }}>
-                <HStack spacing={2} color={textColor} fontSize="xs" fontFamily="mono" transition="all 0.15s" _hover={{ color: 'cyan.400' }} mt="3px">
-                  <Text>{t('about.viewAllExperience')}</Text>
-                  <Text>→</Text>
-                </HStack>
-              </Link>
-            </Flex>
-          </VStack>
-        </Box>
+        {workPhases.length > 0 && renderGroup(workPhases, 'about.workExperience', '/experience', 'about.viewAllExperience')}
+        {eduPhases.length > 0 && renderGroup(eduPhases, 'about.education', '/education', 'about.viewAllEducation')}
       </Container>
     </Box>
   )

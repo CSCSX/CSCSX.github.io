@@ -3,6 +3,7 @@
     "home": "Home",
     "publications": "Publications",
     "experience": "Experience",
+    "education": "Education",
     "honors": "Honors",
     "projects": "Projects",
     "articles": "Articles",
@@ -20,7 +21,10 @@
     "selectedPublications": "Selected Publications",
     "viewAllPublications": "View all publications",
     "myJourney": "My Journey",
+    "workExperience": "Work Experience",
+    "education": "Education",
     "viewAllExperience": "View all experience",
+    "viewAllEducation": "View all education",
     "equalContribution": "* equal contribution",
     "abstract": "Abstract",
     "paper": "Paper",
@@ -48,7 +52,7 @@
     "education": "EDUCATION",
     "academicReviewing": "ACADEMIC REVIEWING",
     "present": "Present",
-    "rolesAcross": "roles across academia & industry,",
+    "rolesAcross": "internship roles,",
     "currentlyActive": "currently active",
     "research": "research",
     "industry": "industry",
@@ -63,6 +67,10 @@
     "roleSDE": "SDE",
     "roleTeaching": "Teaching",
     "roleLeadership": "Leadership"
+  },
+  "education": {
+    "programs": "programs",
+    "noPrograms": "No education entries yet."
   },
   "projects": {
     "all": "ALL",

@@ -59,7 +59,6 @@ const Experience: React.FC = () => {
   const { experienceTimeline, experience: experienceData, institutionLogos, siteOwner } = useLocalizedData()
   const fmtDate = (v?: string) => fmtDateFn(v, t('experience.present'), i18n.language)
 
-  const [filter, setFilter] = useState<FilterType>('all')
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({})
   const [command, setCommand] = useState('')
   const [cmdOutput, setCmdOutput] = useState<string[]>([])
@@ -90,14 +89,9 @@ const Experience: React.FC = () => {
       })
   }, [experienceTimeline])
 
-  const filtered = useMemo(() => {
-    if (filter === 'all') return sorted
-    return sorted.filter(e => categoryFilter[e.category] === filter)
-  }, [sorted, filter])
-
   const grouped = useMemo(() => {
-    const map = new Map<string, typeof filtered>()
-    for (const e of filtered) {
+    const map = new Map<string, typeof sorted>()
+    for (const e of sorted) {
       const key = e.isCurrent ? 'Present' : new Date(e.end!).getFullYear().toString()
       const list = map.get(key) ?? []
       list.push(e)
@@ -113,16 +107,13 @@ const Experience: React.FC = () => {
         year,
         items: items.sort((a, b) => new Date(b.start).getTime() - new Date(a.start).getTime()),
       }))
-  }, [filtered])
+  }, [sorted])
 
   const stats = useMemo(() => {
     const current = sorted.filter(e => e.isCurrent).length
-    const academic = sorted.filter(e => categoryFilter[e.category] === 'academic').length
-    const industry = sorted.filter(e => categoryFilter[e.category] === 'industry').length
-    return { total: sorted.length, current, academic, industry }
+    return { total: sorted.length, current }
   }, [sorted])
 
-  const education = experienceData.education.courses
   const reviewingItems = experienceData.reviewing ?? []
   const reviewingByYear = useMemo(() => {
     const groups: Record<string, typeof reviewingItems> = {}
@@ -145,16 +136,9 @@ const Experience: React.FC = () => {
     const parts = raw.toLowerCase().split(' ')
     const out = (lines: string[]) => setCmdOutput(lines)
     switch (parts[0]) {
-      case 'filter':
-        if (parts[1] === 'academic' || parts[1] === 'industry') {
-          setFilter(parts[1]); out([`filter: ${parts[1]}`])
-        } else { setFilter('all'); out(['filter: all']) }
-        break
-      case 'clear': setFilter('all'); setCmdOutput([]); break
       case 'whoami': out([siteOwner.name.full, 'researcher · ml engineer · builder']); break
       case 'help': out([
-        'filter [all|academic|industry]  clear  whoami',
-        'sudo hire-me  cat skills',
+        'whoami  sudo hire-me  cat skills',
       ]); break
       case 'sudo':
         if (parts.slice(1).join(' ') === 'hire-me')
@@ -173,7 +157,6 @@ const Experience: React.FC = () => {
   }
 
   const termParam = tc.param
-  const termWarning = tc.warning
 
   return (
     <Box w="full" minH="100vh" bg={bg} py={8}>
@@ -243,71 +226,8 @@ const Experience: React.FC = () => {
               <Text as="span" color={termHighlight}>{stats.total}</Text>
               <Text as="span"> {t('experience.rolesAcross')} </Text>
               <Text as="span" color={termSuccess}>{stats.current} {t('experience.currentlyActive')}</Text>
-              <Text as="span" color={tc.border}> · </Text>
-              <Text as="span" color={termParam}>{stats.academic} {t('experience.research')}</Text>
-              <Text as="span">, </Text>
-              <Text as="span" color={termWarning}>{stats.industry} {t('experience.industry')}</Text>
             </Text>
             <Text color={termCommand} flexShrink={0}>~/career</Text>
-          </Flex>
-
-          {/* Education */}
-          <Box px={[3, 5]} py={3} bg={termBg} borderBottom={`1px solid ${termBorder}`}>
-            <Flex align="center" gap={2} mb={2.5}>
-              <Box w="14px" h="3px" borderRadius="full" bg={termCommand} />
-              <Text fontSize="xs" fontWeight="bold" color={termInfo} letterSpacing="0.06em">{t('experience.education')}</Text>
-              <Box flex="1" h="1px" bg={termBorder} />
-            </Flex>
-            <VStack align="stretch" spacing={1.5} pl={1}>
-              {education.map(edu => {
-                const logo = institutionLogos[edu.institution]
-                return (
-                  <HStack key={edu.course} fontSize="xs" spacing={2}>
-                    {logo ? (
-                      <Image src={logo} alt="" w="16px" h="16px" borderRadius="sm" objectFit="contain" flexShrink={0} />
-                    ) : (
-                      <Box w="16px" h="16px" borderRadius="sm" bg={`${termCommand}20`} flexShrink={0} />
-                    )}
-                    <Text color={termText} fontWeight="medium">{edu.course}</Text>
-                    <Text color={termSecondary}>·</Text>
-                    <Text color={termCommand}>{edu.institution}</Text>
-                    <Text color={termSecondary} ml="auto" flexShrink={0}>{edu.year}</Text>
-                  </HStack>
-                )
-              })}
-            </VStack>
-          </Box>
-
-          {/* Filter bar */}
-          <Flex
-            px={[3, 5]} py={2}
-            bg={termBg}
-            borderBottom={`1px solid ${termBorder}`}
-            gap={1.5}
-            align="center"
-          >
-            {(['all', 'academic', 'industry'] as FilterType[]).map(f => {
-              const active = filter === f
-              const count = f === 'all' ? stats.total : f === 'academic' ? stats.academic : stats.industry
-              return (
-                <Text
-                  key={f}
-                  as="button"
-                  px={3} py={1}
-                  fontSize="xs"
-                  fontWeight={active ? 'bold' : 'medium'}
-                  borderRadius="full"
-                  bg={active ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.07)') : 'transparent'}
-                  color={active ? termText : termSecondary}
-                  onClick={() => setFilter(f)}
-                  cursor="pointer"
-                  transition="all 0.15s"
-                  _hover={{ bg: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }}
-                >
-                  {f === 'all' ? t('experience.filterAll') : f === 'academic' ? t('experience.filterAcademic') : t('experience.filterIndustry')} ({count})
-                </Text>
-              )
-            })}
           </Flex>
 
           {/* ── Experience list ───────────────────────────── */}
@@ -497,7 +417,7 @@ const Experience: React.FC = () => {
               </Box>
             ))}
 
-            {filtered.length === 0 && (
+            {sorted.length === 0 && (
               <Box px={5} py={8} textAlign="center">
                 <Text color={termSecondary} fontSize="sm">{t('experience.noPositions')}</Text>
               </Box>

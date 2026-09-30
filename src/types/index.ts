@@ -92,6 +92,7 @@ export interface JourneyPhase {
 export interface About {
   journey: string
   journeyPhases?: JourneyPhase[]
+  educationPhases?: JourneyPhase[]
   mentorship?: {
     heading: string
     description?: string

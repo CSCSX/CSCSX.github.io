@@ -2,7 +2,7 @@
   "education": {
     "courses": [
       {
-        "course": "博士生，计算机学院",
+        "course": "博士生（二年级），计算机学院",
         "institution": "北京大学",
         "year": "2025 - 至今"
       },
@@ -15,22 +15,6 @@
   },
   "reviewing": [],
   "timeline": [
-    {
-      "title": "博士生",
-      "company": "Human-Machine-Intelligence Lab, 北京大学",
-      "companyUrl": "https://pku-hmi-lab.github.io/HMI-Web/",
-      "location": "北京，中国",
-      "start": "2025-09-01",
-      "category": "academic",
-      "roleType": "research",
-      "isCurrent": true,
-      "summary": "在仉尚航教授指导下开展具身智能方向研究。",
-      "highlights": [
-        "研究具身大模型（VLA、WM、WAM）与强化学习。",
-        "关注面向具身智能体的策略学习与机器人操作。",
-        "就读于北京大学计算机学院。"
-      ]
-    },
     {
       "title": "研究实习生",
       "company": "北京智源人工智能研究院",
@@ -48,7 +32,36 @@
     },
     {
       "title": "研究实习生",
-      "company": "Inceptio Technology",
+      "company": "至简动力（Simplexity Robotics）",
+      "companyUrl": "https://www.s-robots.com/",
+      "location": "北京，中国",
+      "start": "2026-05-01",
+      "end": "2026-07-31",
+      "category": "industry",
+      "roleType": "research",
+      "summary": "负责双臂灵巧手软件架构搭建与 VLA 模型后训练。",
+      "highlights": [
+        "搭建双臂灵巧手软件架构，涵盖遥操作、数据采集与推理部署。",
+        "开展面向灵巧操作任务的 VLA 模型后训练。"
+      ]
+    },
+    {
+      "title": "研究实习生",
+      "company": "宇万智能（EvoPhys AI）",
+      "companyUrl": "https://evophys.com",
+      "location": "北京，中国",
+      "start": "2026-08-01",
+      "category": "industry",
+      "roleType": "research",
+      "isCurrent": true,
+      "summary": "从事世界模型相关研发。",
+      "highlights": [
+        "开展面向具身智能的世界模型研究与开发。"
+      ]
+    },
+    {
+      "title": "算法实习生",
+      "company": "嬴彻科技（Inceptio Technology）",
       "companyUrl": "https://www.inceptio.ai/",
       "location": "中国",
       "start": "2024-01-01",
@@ -59,21 +72,6 @@
       "highlights": [
         "研究用于节油规划的强化学习方法。",
         "将策略优化与自动驾驶、物流场景结合。"
-      ]
-    },
-    {
-      "title": "本科生",
-      "company": "南京大学",
-      "companyUrl": "https://www.nju.edu.cn/",
-      "location": "南京，中国",
-      "start": "2021-09-01",
-      "end": "2025-06-30",
-      "category": "academic",
-      "roleType": "research",
-      "summary": "计算机科学与技术专业本科。",
-      "highlights": [
-        "就读于南京大学计算机科学与技术系。",
-        "打下计算机科学、机器学习与研究工程基础。"
       ]
     }
   ]

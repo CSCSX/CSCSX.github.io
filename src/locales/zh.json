@@ -3,6 +3,7 @@
     "home": "首页",
     "publications": "学术论文",
     "experience": "工作经历",
+    "education": "教育经历",
     "honors": "荣誉",
     "projects": "项目展示",
     "articles": "博客文章",
@@ -20,7 +21,10 @@
     "selectedPublications": "精选论文",
     "viewAllPublications": "查看全部论文",
     "myJourney": "我的旅程",
+    "workExperience": "工作经历",
+    "education": "教育经历",
     "viewAllExperience": "查看全部经历",
+    "viewAllEducation": "查看全部教育经历",
     "equalContribution": "* 同等贡献",
     "abstract": "摘要",
     "paper": "论文",
@@ -48,7 +52,7 @@
     "education": "教育背景",
     "academicReviewing": "学术审稿",
     "present": "至今",
-    "rolesAcross": "个职位，横跨学术界与工业界，",
+    "rolesAcross": "个实习职位，",
     "currentlyActive": "个当前在职",
     "research": "个学术",
     "industry": "个工业",
@@ -63,6 +67,10 @@
     "roleSDE": "软件开发",
     "roleTeaching": "教学",
     "roleLeadership": "组织"
+  },
+  "education": {
+    "programs": "个教育阶段",
+    "noPrograms": "暂无教育经历。"
   },
   "projects": {
     "all": "全部",

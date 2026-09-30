@@ -10,6 +10,7 @@ import Publications from '../../components/Publications'
 import Projects from '../../components/Projects'
 import Articles from '../../components/Articles'
 import Experience from '../../components/Experience'
+import Education from '../../components/Education'
 import GuideLanding from '../../components/GuideLanding'
 import GuideDocs from '../../components/GuideDocs'
 
@@ -40,6 +41,7 @@ const terminalTemplate: TemplateConfig = {
     projects: Projects,
     articles: Articles,
     experience: Experience,
+    education: Education,
     guide: GuideLanding,
     guideDocs: GuideDocs,
   },

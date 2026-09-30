@@ -24,3 +24,8 @@ dist-ssr
 *.sln
 *.sw?
 /en
+vite.config.js
+vite.config.d.ts
+*.tsbuildinfo
+plugins/*.js
+plugins/*.d.ts

@@ -29,6 +29,7 @@ export interface TemplatePages {
   projects?: React.ComponentType
   articles?: React.ComponentType
   experience?: React.ComponentType
+  education?: React.ComponentType
   guide?: React.ComponentType
   guideDocs?: React.ComponentType
 }
